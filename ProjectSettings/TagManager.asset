@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Platform
   - Enemy
+  - TAZOFX
   layers:
   - Default
   - TransparentFX
@@ -15,8 +16,8 @@ TagManager:
   - UI
   - Player
   - Interactable
-  - 
-  - 
+  - Platform
+  - Enemy
   - 
   - 
   - 

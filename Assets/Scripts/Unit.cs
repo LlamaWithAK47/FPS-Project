@@ -4,7 +4,10 @@ public class Unit : MonoBehaviour
 {
     public int health;
     public int maxHealth;
-   
+
+    public bool isKillable;
+    public GameObject deathEffectPrefab;
+
     public void GetHit(int damage)
     {
         //If it doesnt kill
@@ -15,7 +18,13 @@ public class Unit : MonoBehaviour
         //If it kills
         else
         {
-            Destroy(gameObject);
+            health = 0;
+            if (isKillable)
+            {
+                Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
+                Destroy(gameObject);
+            }
+
         }
     }
 }
