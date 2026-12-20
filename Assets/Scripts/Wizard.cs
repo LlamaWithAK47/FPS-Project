@@ -38,6 +38,12 @@ public class Wizard : MonoBehaviour
     public Slider healthSlider;
 
     private bool isDead;
+
+    [SerializeField]
+    private Player playerScript;
+
+    //UI
+    public GameObject gameWonPanel;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -77,6 +83,11 @@ public class Wizard : MonoBehaviour
 
             //Play death animation
             animator.Play("Wizard_Death");
+
+            gameWonPanel.SetActive(true);
+
+            playerScript.OnDeathStuff();
+            //Time.timeScale = 0.0f;
         }
 
     }

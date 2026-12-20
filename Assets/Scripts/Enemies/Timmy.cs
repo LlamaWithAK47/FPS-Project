@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Timmy : MonoBehaviour
 {
+    private Unit unitScript;
     private Animator animator;
 
     public float attackCooldown;
@@ -16,21 +17,31 @@ public class Timmy : MonoBehaviour
     private Rigidbody projectileRb;
 
     private Transform playerTransform;
+
+    private bool isDead;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         attackCounter = 0.0f;
+        isDead = false;
 
         animator = GetComponent<Animator>();
+        unitScript = GetComponent<Unit>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(attackCounter < attackCooldown)
+        if (attackCounter < attackCooldown)
         {
             attackCounter += Time.deltaTime;
+        }
+
+        if (!isDead && unitScript.health <= 0)
+        {
+            isDead = true;
+            animator.Play("Timmy_Death");
         }
     }
 
@@ -44,19 +55,23 @@ public class Timmy : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (!isDead)
         {
-            if (attackCounter > attackCooldown)
+            if (other.CompareTag("Player"))
             {
-                attackCounter = 0.0f;
+                if (attackCounter > attackCooldown)
+                {
+                    attackCounter = 0.0f;
 
-                Vector3 lookAtPoint = new Vector3(other.transform.position.x,transform.position.y, other.transform.position.z);
+                    Vector3 lookAtPoint = new Vector3(other.transform.position.x, transform.position.y, other.transform.position.z);
 
-                transform.LookAt(lookAtPoint);
+                    transform.LookAt(lookAtPoint);
 
-                animator.Play("Timmy_Attack");
+                    animator.Play("Timmy_Attack");
+                }
             }
         }
+      
 
     }
 

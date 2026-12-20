@@ -7,6 +7,9 @@ public class Player : MonoBehaviour
 {
     [SerializeField]
     private Rigidbody rb;
+    private Unit unitScript;
+
+    private bool isDead;
 
     public float moveSpeed;
     public float walkSpeed;
@@ -42,17 +45,36 @@ public class Player : MonoBehaviour
     public Image middleCircle;
 
     public Color[] circleColors;
+
+    public GameObject gameOverPanel;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         isCrouched = false;
         isCrouching = false;
         isJumping = false;
+        isDead = false;
+
+        unitScript = GetComponent<Unit>();
     }
 
     // Update is called once per frame
     void Update()
     {
+
+        //Check if dead
+        if(unitScript.health <= 0)
+        {
+            if (!isDead)
+            {
+                isDead = true;
+                gameOverPanel.SetActive(true);
+                //Time.timeScale = 0.0f;
+
+                OnDeathStuff();
+            }
+        }
+
         //ASDW Input
         horizontalAxis = Input.GetAxis("Horizontal");
         verticalsAxis = Input.GetAxis("Vertical");
@@ -139,7 +161,15 @@ public class Player : MonoBehaviour
         }
  
     }
+    public void OnDeathStuff()
+    {
+        cameraTransform.parent = null;
+        cameraTransform.GetComponent<FirstPersonCamera>().enabled = false;
+        Destroy(cameraTransform.transform.GetChild(1).gameObject);
+        Destroy(cameraTransform.transform.GetChild(0).gameObject);
 
+        Destroy(gameObject);
+    }
     private void FixedUpdate()
     {
         //Movement logic
